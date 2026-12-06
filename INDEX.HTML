@@ -1,0 +1,173 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Horizon Travels | Explore the World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">Azure<span>Horizon</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="btn-primary" onclick="openBookingModal('Custom Trip', 0)">Plan a Trip</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Great Adventure</h1>
+            <p>Tailored holiday packages, flight bookings, and unforgettable guided tours across the globe.</p>
+            
+            <!-- Search / Filter Bar -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search destination (e.g., Mombasa, Paris, Bali)...">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="beach">Beach & Resort</option>
+                    <option value="safari">Wildlife & Safari</option>
+                    <option value="city">City & Culture</option>
+                </select>
+                <button class="btn-primary" onclick="filterDestinations()">Search</button>
+            </div>
+        </div>
+    </section><!-- Destinations Section -->
+    <section id="destinations" class="section">
+        <h2 class="section-title">Popular Travel Packages</h2>
+        <p class="section-subtitle">Handpicked destinations at unbeatable rates</p>
+        
+        <div class="packages-grid" id="packagesGrid">
+            <!-- Package Card 1 -->
+            <div class="card" data-category="beach" data-name="Diani Beach Escape">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Diani Beach">
+                <div class="card-body">
+                    <span class="badge">Beach & Resort</span>
+                    <h3>Diani Beach Escape</h3>
+                    <p>4 Days / 3 Nights all-inclusive coastal luxury resort stay.</p>
+                    <div class="card-footer">
+                        <span class="price">$450 <small>/ person</small></span>
+                        <button class="btn-secondary" onclick="openBookingModal('Diani Beach Escape', 450)">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Package Card 2 -->
+            <div class="card" data-category="safari" data-name="Maasai Mara Safari">
+                <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80" alt="Maasai Mara">
+                <div class="card-body">
+                    <span class="badge">Wildlife & Safari</span>
+                    <h3>Maasai Mara Safari</h3>
+                    <p>3 Days / 2 Nights Big Five game drives with luxury tented camp.</p>
+                    <div class="card-footer">
+                        <span class="price">$620 <small>/ person</small></span>
+                        <button class="btn-secondary" onclick="openBookingModal('Maasai Mara Safari', 620)">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Package Card 3 -->
+            <div class="card" data-category="city" data-name="Paris & Swiss Alps">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80" alt="Paris">
+                <div class="card-body">
+                    <span class="badge">City & Culture</span>
+                    <h3>Paris & Swiss Alps</h3>
+                    <p>7 Days European tour including Eiffel Tower & scenic train rides.</p>
+                    <div class="card-footer">
+                        <span class="price">$1,450 <small>/ person</small></span>
+                        <button class="btn-secondary" onclick="openBookingModal('Paris & Swiss Alps', 1450)">Book Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Package Card 4 -->
+            <div class="card" data-category="beach" data-name="Zanzibar Island Getaway">
+                <img src="https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=600&q=80" alt="Zanzibar">
+                <div class="card-body">
+                    <span class="badge">Beach & Resort</span>
+                    <h3>Zanzibar Island Getaway</h3>
+                    <p>5 Days exploring Stone Town, spice farms, and Nungwi beaches.</p>
+                    <div class="card-footer">
+                        <span class="price">$780 <small>/ person</small></span>
+                        <button class="btn-secondary" onclick="openBookingModal('Zanzibar Island Getaway', 780)">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section --><section id="services" class="section bg-light-blue">
+        <h2 class="section-title">Why Travel With Us?</h2>
+        <div class="services-grid">
+            <div class="service-box">
+                <h3>✈️ Flight & Hotel Deals</h3>
+                <p>Direct partnerships with global airlines and 5-star hotels for best rates.</p>
+            </div>
+            <div class="service-box">
+                <h3>🛡️ 24/7 Travel Support</h3>
+                <p>Dedicated travel coordinators assisting you at every step of your journey.</p>
+            </div>
+            <div class="service-box">
+                <h3>🗺️ Custom Itineraries</h3>
+                <p>Flexible schedules tailored to solo travelers, couples, and corporate groups.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 class="section-title">Get In Touch</h2>
+        <form id="contactForm" class="contact-form">
+            <input type="text" id="contactName" placeholder="Your Full Name" required>
+            <input type="email" id="contactEmail" placeholder="Your Email Address" required>
+            <textarea id="contactMessage" rows="4" placeholder="Tell us about your dream trip..." required></textarea>
+            <button type="submit" class="btn-primary">Send Inquiry</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Azure Horizon Travel Agency. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeBookingModal()">&times;</span>
+            <h2>Book Your Trip</h2>
+            <form id="bookingForm">
+                <label>Selected Package</label>
+                <input type="text" id="modalPackage" readonly>
+
+                <label>Full Name</label>
+                <input type="text" id="guestName" required placeholder="Jane Doe">
+
+                <label>Email Address</label>
+                <input type="email" id="guestEmail" required placeholder="jane@example.com">
+
+                <label>Travel Date</label>
+                <input type="date" id="travelDate" required>
+
+                <label>Number of Guests</label>
+                <input type="number" id="guestCount" value="1" min="1" max="20" onchange="calculateTotal()">
+
+                <div class="total-display">
+                    Total Estimated Cost: <strong id="totalPrice">$0</strong>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
